@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unsubscribe | High Value Her</title>
+<style>body{font-family:sans-serif;background:#3A0A14;color:#F5EDE4;display:grid;place-items:center;min-height:100vh;margin:0;padding:24px;text-align:center}p{max-width:380px;font-size:1.1rem;line-height:1.6}</style></head>
+<body><p id="m">Unsubscribing...</p>
+<script>
+  const APPS_URL = 'https://script.google.com/macros/s/AKfycbzaaXz_AJqNtDIkXqAQVLPE9krJst19kLSZjbzpsGHO85PYiCQ1xmh62hkXaQsMoUL7vQ/exec';
+  const q = new URLSearchParams(location.search);
+  fetch(APPS_URL + '?action=unsub&p=' + encodeURIComponent(q.get('p') || '') + '&t=' + encodeURIComponent(q.get('t') || ''))
+    .then(r => r.json())
+    .then(j => m.textContent = j.ok ? 'You have been unsubscribed. You will not get any more texts from us.' : 'This opt-out link is not valid.')
+    .catch(() => m.textContent = 'Something went wrong. Please try the link again.');
+</script></body></html>
